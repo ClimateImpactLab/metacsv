@@ -11,6 +11,9 @@ released Ongoing
 
 Updated CHANGES.
 
+Fixed copying variable metadata in Variables, Series, and DataFrame so nested
+metadata changes no longer affect the original or introduce a spurious data key.
+
 
 version 0.0.1
 -------------

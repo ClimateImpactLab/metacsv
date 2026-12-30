@@ -10,6 +10,7 @@ import pandas as pd
 import numpy as np
 import re
 from collections import OrderedDict, UserDict
+from copy import deepcopy
 
 try:
     from pandas.core.base import FrozenList
@@ -179,6 +180,10 @@ class Attributes(_BaseProperty):
 
 class Variables(_BaseProperty):
     property_type = "Variables"
+
+    def copy(self):
+        """Return independent variable metadata, including nested values."""
+        return type(self)(deepcopy(self.data), container=None)
 
     @staticmethod
     def parse_string_var(defn):
@@ -711,7 +716,7 @@ class Container(object):
             parsed = func(data)
             if parsed != None:
                 if isinstance(parsed, _BaseProperty):
-                    p_data.update(parsed.__dict__)
+                    p_data.update(parsed.data or {})
                 else:
                     p_data.update(parsed)
 
